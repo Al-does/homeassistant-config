@@ -148,6 +148,13 @@ views:
             show_state: true
             tap_action:
               action: toggle
+          - type: button
+            entity: switch.third_reality_1_switch
+            name: grow lights
+            icon: mdi:sprout-outline
+            show_state: true
+            tap_action:
+              action: toggle
       - type: tile
         entity: sensor.sonoff_temp_sensor
         name: Sauna Temperature
