@@ -1,0 +1,110 @@
+# Grow lights daily occupancy schedule.
+
+input_boolean:
+  grow_lights_turned_on_today:
+    name: Grow Lights Turned On Today
+    icon: mdi:sprout
+
+input_datetime:
+  grow_lights_off_time:
+    name: Grow Lights Off Time
+    has_date: false
+    has_time: true
+    initial: "18:15:00"
+
+automation:
+  - id: grow_lights_daily_schedule
+    alias: Grow lights - daily occupancy schedule
+    description: >-
+      Turn the grow lights on once per day when living room occupancy is first
+      detected after sunrise, then turn them off at the earlier of 30 minutes
+      after sunset or 6:15 PM.
+    mode: single
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.living_room_occupancy
+        to: "on"
+        id: occupied
+      - platform: time
+        at: input_datetime.grow_lights_off_time
+        id: turn_off
+      - platform: time
+        at: "00:00:00"
+        id: reset_daily
+      - platform: time
+        at: "12:00:00"
+        id: update_off_time
+    action:
+      - choose:
+          - conditions:
+              - condition: trigger
+                id: occupied
+              - condition: state
+                entity_id: input_boolean.grow_lights_turned_on_today
+                state: "off"
+              - condition: sun
+                after: sunrise
+              - condition: time
+                before: "18:15:00"
+              - condition: template
+                value_template: >-
+                  {% set next_setting = state_attr('sun.sun', 'next_setting') | as_datetime | as_local %}
+                  {% if next_setting.date() == now().date() %}
+                    {% set sunset = next_setting %}
+                  {% else %}
+                    {% set sunset = states.sun.sun.last_changed | as_datetime | as_local %}
+                  {% endif %}
+                  {{ now() < sunset + timedelta(minutes=30) }}
+            sequence:
+              - service: switch.turn_on
+                target:
+                  entity_id: switch.third_reality_1_switch
+              - service: input_boolean.turn_on
+                target:
+                  entity_id: input_boolean.grow_lights_turned_on_today
+              - service: input_datetime.set_datetime
+                target:
+                  entity_id: input_datetime.grow_lights_off_time
+                data:
+                  time: >-
+                    {% set next_setting = state_attr('sun.sun', 'next_setting') | as_datetime | as_local %}
+                    {% if next_setting.date() == now().date() %}
+                      {% set sunset = next_setting %}
+                    {% else %}
+                      {% set sunset = states.sun.sun.last_changed | as_datetime | as_local %}
+                    {% endif %}
+                    {% set sunset_off = sunset + timedelta(minutes=30) %}
+                    {% set fixed_off = today_at('18:15') %}
+                    {% set off_time = [sunset_off, fixed_off] | min %}
+                    {{ (off_time | as_timestamp) | timestamp_custom('%H:%M:%S', true) }}
+
+          - conditions:
+              - condition: trigger
+                id: turn_off
+            sequence:
+              - service: switch.turn_off
+                target:
+                  entity_id: switch.third_reality_1_switch
+
+          - conditions:
+              - condition: trigger
+                id: reset_daily
+            sequence:
+              - service: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.grow_lights_turned_on_today
+
+          - conditions:
+              - condition: trigger
+                id: update_off_time
+            sequence:
+              - service: input_datetime.set_datetime
+                target:
+                  entity_id: input_datetime.grow_lights_off_time
+                data:
+                  time: >-
+                    {% set sunset = state_attr('sun.sun', 'next_setting') | as_datetime | as_local %}
+                    {% set sunset_off = sunset + timedelta(minutes=30) %}
+                    {% set fixed_off = today_at('18:15') %}
+                    {% set off_time = [sunset_off, fixed_off] | min %}
+                    {{ (off_time | as_timestamp) | timestamp_custom('%H:%M:%S', true) }}

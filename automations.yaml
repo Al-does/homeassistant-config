@@ -918,33 +918,6 @@
         target:
           entity_id: switch.sengled_switch_2_switch
   mode: single
-- id: '1732994456867'
-  alias: Turn on third reality 1 grow light
-  description: ''
-  trigger:
-  - platform: time
-    at: 08:00:00
-  condition: []
-  action:
-  - type: turn_on
-    device_id: 5db2b0386ed23c1ad3815414c6dca6fe
-    entity_id: 39c05992fc898d9f3b8aab7f38fa7a4c
-    domain: switch
-  mode: single
-- id: '1732994525542'
-  alias: Turn off third reality 1 grow light
-  description: ''
-  trigger:
-  - platform: sun
-    event: sunset
-    offset: 0
-  condition: []
-  action:
-  - type: turn_off
-    device_id: 5db2b0386ed23c1ad3815414c6dca6fe
-    entity_id: 39c05992fc898d9f3b8aab7f38fa7a4c
-    domain: switch
-  mode: single
 - id: '1742690248108'
   alias: Turn off shelf WLED
   description: ''
