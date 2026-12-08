@@ -53,12 +53,12 @@ reactivate_kitchen_dimmer:
      entity_id:
       - input_boolean.light_under_cabinet_lights_needs_reset
       - input_boolean.light_dimmable_light_1_needs_reset
-      - input_boolean.light_hue_white_lamp_1_needs_reset
+      - input_boolean.light_hue_color_lamp_1_4_needs_reset
       - input_boolean.light_hue_white_lamp_2_needs_reset
       - input_boolean.light_hue_white_lamp_3_needs_reset
       - input_boolean.light_under_cabinet_lights_is_active
       - input_boolean.light_dimmable_light_1_is_active
-      - input_boolean.light_hue_white_lamp_1_is_active
+      - input_boolean.light_hue_color_lamp_1_4_is_active
       - input_boolean.light_hue_white_lamp_2_is_active
       - input_boolean.light_hue_white_lamp_3_is_active
   - service: automation.trigger
@@ -66,7 +66,7 @@ reactivate_kitchen_dimmer:
      entity_id:
       - automation.fade_dimmable_light_1
       - automation.fade_under_cabinet_lights
-      - automation.fade_hue_white_lamp_1
+      - automation.fade_hue_color_lamp_1_4
       - automation.fade_hue_white_lamp_2
       - automation.fade_hue_white_lamp_3
       
@@ -173,7 +173,7 @@ make_kitchen_bright_again:
       for_each:
         - light.under_cabinet_lights
         - light.dimmable_light_1
-        - light.hue_white_lamp_1
+        - light.hue_color_lamp_1_4
         - light.hue_white_lamp_2
         - light.hue_white_lamp_3
       sequence:
@@ -187,7 +187,7 @@ make_kitchen_bright_again:
       entity_id:
         - input_boolean.light_under_cabinet_lights_is_active
         - input_boolean.light_dimmable_light_1_is_active
-        - input_boolean.light_hue_white_lamp_1_is_active
+        - input_boolean.light_hue_color_lamp_1_4_is_active
         - input_boolean.light_hue_white_lamp_2_is_active
         - input_boolean.light_hue_white_lamp_3_is_active
 
@@ -256,7 +256,7 @@ al_is_tired:
       entity_id:
        - light.under_cabinet_lights
        - light.dimmable_light_1
-       - light.hue_white_lamp_1
+       - light.hue_color_lamp_1_4
        - light.hue_white_lamp_2
        - light.hue_white_lamp_3
        - light.bookshelf_lights
@@ -276,7 +276,7 @@ al_is_tired:
       entity_id:
        - input_boolean.light_under_cabinet_lights_is_active
        - input_boolean.light_dimmable_light_1_is_active
-       - input_boolean.light_hue_white_lamp_1_is_active
+       - input_boolean.light_hue_color_lamp_1_4_is_active
        - input_boolean.light_hue_white_lamp_2_is_active
        - input_boolean.light_hue_white_lamp_3_is_active
        - input_boolean.light_bookshelf_lights_is_active
@@ -292,7 +292,7 @@ al_is_tired:
        - input_boolean.light_kitchen_mid_shelf_wled_segment_1_is_active
        - input_boolean.light_under_cabinet_lights_needs_reset
        - input_boolean.light_dimmable_light_1_needs_reset
-       - input_boolean.light_hue_white_lamp_1_needs_reset
+       - input_boolean.light_hue_color_lamp_1_4_needs_reset
        - input_boolean.light_hue_white_lamp_2_needs_reset
        - input_boolean.light_hue_white_lamp_3_needs_reset
        - input_boolean.light_bookshelf_lights_needs_reset
@@ -603,7 +603,7 @@ all_rooms_off:
       entity_id:
         - light.under_cabinet_lights
         - light.dimmable_light_1
-        - light.hue_white_lamp_1
+        - light.hue_color_lamp_1_4
         - light.hue_white_lamp_2
         - light.hue_white_lamp_3
         - light.kitchen_desk_lamp
@@ -627,7 +627,7 @@ all_rooms_off:
       entity_id:
         - input_boolean.light_under_cabinet_lights_is_active
         - input_boolean.light_dimmable_light_1_is_active
-        - input_boolean.light_hue_white_lamp_1_is_active
+        - input_boolean.light_hue_color_lamp_1_4_is_active
         - input_boolean.light_hue_white_lamp_2_is_active
         - input_boolean.light_hue_white_lamp_3_is_active
         - input_boolean.light_kitchen_desk_lamp_is_active

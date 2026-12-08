@@ -27,7 +27,7 @@ views:
             hold_action:
               action: more-info
           - type: tile
-            entity: light.hue_white_lamp_1
+            entity: light.hue_color_lamp_1_4
             features:
               - type: light-brightness
               - type: light-color-temp

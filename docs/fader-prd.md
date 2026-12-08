@@ -108,7 +108,7 @@ stem is `entity_id` with "." replaced by "_"):
 - light.dimmable_light_1       -> light_dimmable_light_1
 - light.urban_outfiters        -> light_urban_outfiters   (note: existing spelling)
 - light.giraffe_lamp           -> light_giraffe_lamp
-- light.hue_white_lamp_1       -> light_hue_white_lamp_1
+- light.hue_color_lamp_1_4     -> light_hue_color_lamp_1_4
 - light.hue_white_lamp_2       -> light_hue_white_lamp_2
 - light.hue_white_lamp_3       -> light_hue_white_lamp_3
 - light.living_room_pendants   -> light_living_room_pendants
@@ -256,7 +256,7 @@ issue `brightness: 0`.
     - post-fade floor   -> ON at the configured floor, or OFF when the floor is 0.
     - overnight/daytime -> OFF.
 - Room groups (from existing scripts; preserve membership):
-  - Kitchen:     under_cabinet_lights, dimmable_light_1, hue_white_lamp_1/2/3
+  - Kitchen:     under_cabinet_lights, dimmable_light_1, hue_color_lamp_1_4, hue_white_lamp_2/3
   - Art Room:    bookshelf_lights, urban_outfiters
   - Dining Room: giraffe_lamp, kitchen_desk_lamp, living_room_pendants
   - Reset All:   the union of the three.

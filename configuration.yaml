@@ -144,20 +144,20 @@ input_datetime:
     has_time: true
     initial: "12:34:56"
 
-  light_hue_white_lamp_1_start_time:
-    name: Hue White Lamp 1 Start Time
+  light_hue_color_lamp_1_4_start_time:
+    name: Shelf Light Start Time
     has_date: false
     has_time: true
     initial: "12:34:56"
 
-  light_hue_white_lamp_1_end_time:
-    name: Hue White Lamp 1 End Time
+  light_hue_color_lamp_1_4_end_time:
+    name: Shelf Light End Time
     has_date: false
     has_time: true
     initial: "22:30:00"
     
   light_hue_white_lamp_2_start_time:
-    name: Hue White Lamp 1 Start Time
+    name: Hue White Lamp 2 Start Time
     has_date: false
     has_time: true
     initial: "12:34:56"
@@ -324,8 +324,8 @@ input_datetime:
     has_time: true
     initial: "12:34:56"
 
-  light_hue_white_lamp_1_fade_in_start_time:
-    name: Hue White Lamp 1 Fade In Start Time
+  light_hue_color_lamp_1_4_fade_in_start_time:
+    name: Shelf Light Fade In Start Time
     has_date: false
     has_time: true
     initial: "12:34:56"
@@ -498,15 +498,15 @@ input_number:
     max: 255
     step: 1
 
-  light_hue_white_lamp_1_max_brightness:
-    name: Hue White Lamp 1 Max Brightness
+  light_hue_color_lamp_1_4_max_brightness:
+    name: Shelf Light Max Brightness
     initial: 250
     min: 0
     max: 255
     step: 1
 
-  light_hue_white_lamp_1_min_brightness:
-    name: Hue White Lamp 1 Min Brightness
+  light_hue_color_lamp_1_4_min_brightness:
+    name: Shelf Light Min Brightness
     initial: 0
     min: 0
     max: 255
@@ -741,16 +741,16 @@ input_boolean:
     name: Al's Lamp Requires Fader Color Temperature
     initial: true
     
-  light_hue_white_lamp_1_is_active:
-    name: Hue White Lamp 1 Active
+  light_hue_color_lamp_1_4_is_active:
+    name: Shelf Light Active
     initial: false
     
-  light_hue_white_lamp_1_needs_reset:
-    name: Hue White Lamp 1 needs reset
+  light_hue_color_lamp_1_4_needs_reset:
+    name: Shelf Light needs reset
     initial: false
 
-  light_hue_white_lamp_1_requires_fader_color_temperature:
-    name: Hue White Lamp 1 Requires Fader Color Temperature
+  light_hue_color_lamp_1_4_requires_fader_color_temperature:
+    name: Shelf Light Requires Fader Color Temperature
     initial: true
     
   light_hue_white_lamp_2_is_active:

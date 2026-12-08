@@ -80,7 +80,7 @@
     - service: python_script.fade_out
       data:
         function_name: start_fade_in
-        entity_id: light.hue_white_lamp_1
+        entity_id: light.hue_color_lamp_1_4
         current_time: '{{ now().strftime(''%H:%M:%S'') }}'
   mode: single
 - id: turn_on_lights_boolean
@@ -115,7 +115,7 @@
     - input_boolean.light_hue_color_lamp_1_2_is_active
     - input_boolean.light_giraffe_lamp_is_active
     - input_boolean.light_hue_color_lamp_1_is_active
-    - input_boolean.light_hue_white_lamp_1_is_active
+    - input_boolean.light_hue_color_lamp_1_4_is_active
     - input_boolean.light_hue_white_lamp_2_is_active
     - input_boolean.light_hue_white_lamp_3_is_active
     - input_boolean.light_living_room_pendants_is_active
@@ -134,7 +134,7 @@
     - input_boolean.light_hue_color_lamp_1_2_needs_reset
     - input_boolean.light_giraffe_lamp_needs_reset
     - input_boolean.light_hue_color_lamp_1_needs_reset
-    - input_boolean.light_hue_white_lamp_1_needs_reset
+    - input_boolean.light_hue_color_lamp_1_4_needs_reset
     - input_boolean.light_hue_white_lamp_2_needs_reset
     - input_boolean.light_hue_white_lamp_3_needs_reset
     - input_boolean.light_living_room_pendants_needs_reset
@@ -209,7 +209,7 @@
       entity_id:
       - input_datetime.light_under_cabinet_lights_fade_in_start_time
       - input_datetime.light_dimmable_light_1_fade_in_start_time
-      - input_datetime.light_hue_white_lamp_1_fade_in_start_time
+      - input_datetime.light_hue_color_lamp_1_4_fade_in_start_time
     data:
       time: '{{ (as_timestamp(state_attr(''sun.sun'', ''next_setting'')) - 50 * 60) | timestamp_custom(''%H:%M:00'', true) }}'
   mode: single
@@ -366,20 +366,20 @@
       current_time: '{{ now().strftime(''%H:%M:%S'') }}'
       sunset_time: '{{ as_timestamp(states.sun.sun.attributes.next_setting) | timestamp_custom(''%H:%M:%S'')
         }}'
-- id: fade_hue_white_lamp_1
-  alias: call the Hue White Lamp 1 adjust_brightness routine every minute
+- id: fade_hue_color_lamp_1_4
+  alias: call the Shelf Light adjust_brightness routine every minute
   trigger:
   - platform: time_pattern
     minutes: /1
   condition:
   - condition: state
-    entity_id: input_boolean.light_hue_white_lamp_1_is_active
+    entity_id: input_boolean.light_hue_color_lamp_1_4_is_active
     state: 'on'
   action:
   - service: python_script.fade_out
     data:
       function_name: adjust_brightness
-      entity_id: light.hue_white_lamp_1
+      entity_id: light.hue_color_lamp_1_4
       current_time: '{{ now().strftime(''%H:%M:%S'') }}'
       sunset_time: '{{ as_timestamp(states.sun.sun.attributes.next_setting) | timestamp_custom(''%H:%M:%S'')
         }}'
@@ -520,7 +520,7 @@
       - input_boolean.light_hue_color_lamp_1_2_is_active
       - input_boolean.light_giraffe_lamp_is_active
       - input_boolean.light_hue_color_lamp_1_is_active
-      - input_boolean.light_hue_white_lamp_1_is_active
+      - input_boolean.light_hue_color_lamp_1_4_is_active
       - input_boolean.light_bar_wled_is_active
       - input_boolean.light_window_top_shelf_wled_is_active
       - input_boolean.light_window_mid_shelf_wled_is_active
@@ -545,7 +545,7 @@
       - input_boolean.light_hue_color_lamp_1_2_is_active
       - input_boolean.light_giraffe_lamp_is_active
       - input_boolean.light_hue_color_lamp_1_is_active
-      - input_boolean.light_hue_white_lamp_1_is_active
+      - input_boolean.light_hue_color_lamp_1_4_is_active
       - input_boolean.light_bar_wled_is_active
       - input_boolean.light_window_top_shelf_wled_is_active
       - input_boolean.light_window_mid_shelf_wled_is_active
@@ -566,7 +566,7 @@
       entity_id:
       - light.under_cabinet_lights
       - light.dimmable_light_1
-      - light.hue_white_lamp_1
+      - light.hue_color_lamp_1_4
       - light.hue_white_lamp_2
       - light.hue_white_lamp_3
     data:
@@ -576,7 +576,7 @@
       entity_id:
       - input_boolean.light_under_cabinet_lights_is_active
       - input_boolean.light_dimmable_light_1_is_active
-      - input_boolean.light_hue_white_lamp_1_is_active
+      - input_boolean.light_hue_color_lamp_1_4_is_active
       - input_boolean.light_hue_white_lamp_2_is_active
       - input_boolean.light_hue_white_lamp_3_is_active
   mode: single
@@ -592,12 +592,12 @@
     entity_id:
     - input_boolean.light_under_cabinet_lights_needs_reset
     - input_boolean.light_dimmable_light_1_needs_reset
-    - input_boolean.light_hue_white_lamp_1_needs_reset
+    - input_boolean.light_hue_color_lamp_1_4_needs_reset
     - input_boolean.light_hue_white_lamp_2_needs_reset
     - input_boolean.light_hue_white_lamp_3_needs_reset
     - input_boolean.light_under_cabinet_lights_is_active
     - input_boolean.light_dimmable_light_1_is_active
-    - input_boolean.light_hue_white_lamp_1_is_active
+    - input_boolean.light_hue_color_lamp_1_4_is_active
     - input_boolean.light_hue_white_lamp_2_is_active
     - input_boolean.light_hue_white_lamp_3_is_active
   mode: single
@@ -657,7 +657,7 @@
     entity_id:
     - light.under_cabinet_lights
     - light.dimmable_light_1
-    - light.hue_white_lamp_1
+    - light.hue_color_lamp_1_4
     - light.hue_white_lamp_2
     - light.hue_white_lamp_3
     - light.bookshelf_lights
@@ -682,7 +682,7 @@
       entity_id:
       - input_boolean.light_under_cabinet_lights_is_active
       - input_boolean.light_dimmable_light_1_is_active
-      - input_boolean.light_hue_white_lamp_1_is_active
+      - input_boolean.light_hue_color_lamp_1_4_is_active
       - input_boolean.light_hue_white_lamp_2_is_active
       - input_boolean.light_hue_white_lamp_3_is_active
       - input_boolean.light_living_room_pendants_is_active
@@ -721,7 +721,7 @@
       - light.hue_color_lamp_1_2
       - light.under_cabinet_lights
       - light.dimmable_light_1
-      - light.hue_white_lamp_1
+      - light.hue_color_lamp_1_4
       - light.hue_white_lamp_2
       - light.hue_white_lamp_3
       - light.giraffe_lamp
