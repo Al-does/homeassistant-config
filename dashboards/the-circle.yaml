@@ -214,3 +214,7 @@ views:
       - type: thermostat
         entity: climate.top_floor_gree_air_conditioner
         name: Gree Air Conditioner
+      - type: tile
+        entity: sensor.mousture_sensor_1_soil_moisture
+        name: Moisture Sensor #1
+        icon: mdi:water-percent
