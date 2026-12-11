@@ -105,6 +105,16 @@ views:
             hold_action:
               action: more-info
           - type: tile
+            entity: light.hue_lightguide_bulb_1
+            name: Bar Overhead
+            features:
+              - type: light-brightness
+              - type: light-color-temp
+            tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+          - type: tile
             entity: light.window_wled_lights
             name: Window WLED Lights
             features:

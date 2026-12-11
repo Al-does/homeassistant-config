@@ -204,6 +204,18 @@ input_datetime:
     has_time: true
     initial: "12:34:56"
 
+  light_hue_lightguide_bulb_1_start_time:
+    name: Bar Overhead Start Time
+    has_date: false
+    has_time: true
+    initial: "12:34:56"
+
+  light_hue_lightguide_bulb_1_end_time:
+    name: Bar Overhead End Time
+    has_date: false
+    has_time: true
+    initial: "12:34:56"
+
   light_window_top_shelf_wled_start_time:
     name: Window Top Shelf WLED Start Time
     has_date: false
@@ -350,6 +362,12 @@ input_datetime:
 
   light_bar_wled_fade_in_start_time:
     name: Bar WLED Fade In Start Time
+    has_date: false
+    has_time: true
+    initial: "12:34:56"
+
+  light_hue_lightguide_bulb_1_fade_in_start_time:
+    name: Bar Overhead Fade In Start Time
     has_date: false
     has_time: true
     initial: "12:34:56"
@@ -564,6 +582,20 @@ input_number:
   light_bar_wled_min_brightness:
     name: Bar WLED Min Brightness
     initial: 5
+    min: 0
+    max: 255
+    step: 1
+
+  light_hue_lightguide_bulb_1_max_brightness:
+    name: Bar Overhead Max Brightness
+    initial: 255
+    min: 0
+    max: 255
+    step: 1
+
+  light_hue_lightguide_bulb_1_min_brightness:
+    name: Bar Overhead Min Brightness
+    initial: 0
     min: 0
     max: 255
     step: 1
@@ -784,6 +816,18 @@ input_boolean:
   light_bar_wled_needs_reset:
     name: Bar WLED needs reset
     initial: false
+
+  light_hue_lightguide_bulb_1_is_active:
+    name: Bar Overhead Active
+    initial: false
+
+  light_hue_lightguide_bulb_1_needs_reset:
+    name: Bar Overhead needs reset
+    initial: false
+
+  light_hue_lightguide_bulb_1_requires_fader_color_temperature:
+    name: Bar Overhead Requires Fader Color Temperature
+    initial: true
 
   light_window_top_shelf_wled_is_active:
     name: Window Top Shelf WLED Active
