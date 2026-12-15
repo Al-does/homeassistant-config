@@ -687,51 +687,39 @@ input_number:
 input_boolean:
   light_kitchen_desk_lamp_is_active:
     name: Kitchen Desk Lamp Active
-    initial: false
 
   light_kitchen_desk_lamp_needs_reset:
     name: Kitchen Desk Lamp needs reset
-    initial: false
 
   light_living_room_pendants_is_active:
     name: Living Room Pendants Active
-    initial: false
 
   light_living_room_pendants_needs_reset:
     name: Living Room Pendantsn needs reset
-    initial: false
 
   light_under_cabinet_lights_is_active:
     name: UCL Active
-    initial: false
     
   light_under_cabinet_lights_needs_reset:
     name: UCL needs reset
-    initial: false
     
   light_bookshelf_lights_is_active:
     name: Bookshelf Lights Active
-    initial: false
     
   light_bookshelf_lights_needs_reset:
     name: Bookshelf Lights needs reset
-    initial: false
 
   light_dimmable_light_1_is_active:
     name: Dimmable Light 1 Active
-    initial: false
     
   light_dimmable_light_1_needs_reset:
     name: Dimmable Light 1 needs reset
-    initial: false
 
   light_urban_outfiters_is_active:
     name: Urban Outfiters Active
-    initial: false
     
   light_urban_outfiters_needs_reset:
     name: Urban Outfiters needs reset
-    initial: false
 
   light_urban_outfiters_requires_fader_color_temperature:
     name: Floor Lamp Requires Fader Color Temperature
@@ -739,11 +727,9 @@ input_boolean:
 
   light_hue_color_lamp_1_2_is_active:
     name: Yellow Lamp Active
-    initial: false
 
   light_hue_color_lamp_1_2_needs_reset:
     name: Yellow Lamp needs reset
-    initial: false
 
   light_hue_color_lamp_1_2_requires_fader_color_temperature:
     name: Yellow Lamp Requires Fader Color Temperature
@@ -751,11 +737,9 @@ input_boolean:
 
   light_giraffe_lamp_is_active:
     name: Giraffe Lamp Active
-    initial: false
     
   light_giraffe_lamp_needs_reset:
     name: Giraffe Lamp needs reset
-    initial: false
 
   light_giraffe_lamp_requires_fader_color_temperature:
     name: Giraffe Lamp Requires Fader Color Temperature
@@ -763,11 +747,9 @@ input_boolean:
 
   light_hue_color_lamp_1_is_active:
     name: Al's Lamp Active
-    initial: false
 
   light_hue_color_lamp_1_needs_reset:
     name: Al's Lamp needs reset
-    initial: false
 
   light_hue_color_lamp_1_requires_fader_color_temperature:
     name: Al's Lamp Requires Fader Color Temperature
@@ -775,11 +757,9 @@ input_boolean:
     
   light_hue_color_lamp_1_4_is_active:
     name: Shelf Light Active
-    initial: false
     
   light_hue_color_lamp_1_4_needs_reset:
     name: Shelf Light needs reset
-    initial: false
 
   light_hue_color_lamp_1_4_requires_fader_color_temperature:
     name: Shelf Light Requires Fader Color Temperature
@@ -787,11 +767,9 @@ input_boolean:
     
   light_hue_white_lamp_2_is_active:
     name: Hue White Lamp 2 Active
-    initial: false
     
   light_hue_white_lamp_2_needs_reset:
     name: Hue White Lamp 2 needs reset
-    initial: false
 
   light_hue_white_lamp_2_requires_fader_color_temperature:
     name: Hue White Lamp 2 Requires Fader Color Temperature
@@ -799,11 +777,9 @@ input_boolean:
     
   light_hue_white_lamp_3_is_active:
     name: Hue White Lamp 3 Active
-    initial: false
     
   light_hue_white_lamp_3_needs_reset:
     name: Hue White Lamp 3 needs reset
-    initial: false
 
   light_hue_white_lamp_3_requires_fader_color_temperature:
     name: Hue White Lamp 3 Requires Fader Color Temperature
@@ -811,19 +787,15 @@ input_boolean:
 
   light_bar_wled_is_active:
     name: Bar WLED Active
-    initial: false
 
   light_bar_wled_needs_reset:
     name: Bar WLED needs reset
-    initial: false
 
   light_hue_lightguide_bulb_1_is_active:
     name: Bar Overhead Active
-    initial: false
 
   light_hue_lightguide_bulb_1_needs_reset:
     name: Bar Overhead needs reset
-    initial: false
 
   light_hue_lightguide_bulb_1_requires_fader_color_temperature:
     name: Bar Overhead Requires Fader Color Temperature
@@ -831,51 +803,39 @@ input_boolean:
 
   light_window_top_shelf_wled_is_active:
     name: Window Top Shelf WLED Active
-    initial: false
 
   light_window_top_shelf_wled_needs_reset:
     name: Window Top Shelf WLED needs reset
-    initial: false
 
   light_window_mid_shelf_wled_is_active:
     name: Window Mid Shelf WLED Active
-    initial: false
 
   light_window_mid_shelf_wled_needs_reset:
     name: Window Mid Shelf WLED needs reset
-    initial: false
 
   light_kitchen_top_shelf_wled_is_active:
     name: Kitchen Top Shelf WLED Active
-    initial: false
 
   light_kitchen_top_shelf_wled_needs_reset:
     name: Kitchen Top Shelf WLED needs reset
-    initial: false
 
   light_kitchen_top_shelf_wled_segment_1_is_active:
     name: Kitchen Top Shelf WLED Segment 1 Active
-    initial: false
 
   light_kitchen_top_shelf_wled_segment_1_needs_reset:
     name: Kitchen Top Shelf WLED Segment 1 needs reset
-    initial: false
 
   light_kitchen_mid_shelf_wled_is_active:
     name: Kitchen Mid Shelf WLED Active
-    initial: false
 
   light_kitchen_mid_shelf_wled_needs_reset:
     name: Kitchen Mid Shelf WLED needs reset
-    initial: false
 
   light_kitchen_mid_shelf_wled_segment_1_is_active:
     name: Kitchen Mid Shelf WLED Segment 1 Active
-    initial: false
 
   light_kitchen_mid_shelf_wled_segment_1_needs_reset:
     name: Kitchen Mid Shelf WLED Segment 1 needs reset
-    initial: false
 
   fader_booster_is_active:
     name: Fader Booster Is Active
