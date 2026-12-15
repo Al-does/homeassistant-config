@@ -70,6 +70,11 @@
     - service: python_script.fade_out
       data:
         function_name: start_fade_in
+        entity_id: light.kitchen_desk_lamp
+        current_time: '{{ now().strftime(''%H:%M:%S'') }}'
+    - service: python_script.fade_out
+      data:
+        function_name: start_fade_in
         entity_id: light.hue_lightguide_bulb_1
         current_time: '{{ now().strftime(''%H:%M:%S'') }}'
     - service: python_script.fade_out
