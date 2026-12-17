@@ -2,6 +2,7 @@ BRIGHTNESS_REPORT_TOLERANCE = 1
 FADER_UPDATE_INTERVAL_MINUTES = 1
 EXPECTED_TARGET_LOOKBACK_TICKS = 2
 FADE_IN_START_GRACE_MINUTES = 2
+FADE_IN_TURN_ON_MIN_BRIGHTNESS = 3
 MINUTES_PER_DAY = 24 * 60
 SENTINEL_TIME = "12:34:56"
 PEAK_REDUCTION_FACTOR = 2.0 / 3.0
@@ -460,7 +461,8 @@ def start_fade_in(entity_id, current_time):
         logger.info("{} fade-in enrolled; light already on, leaving current brightness.".format(entity_id))
         return
 
-    decision = {"action": "turn_on", "brightness": target_info["target"], "reason": "scheduled_fade_in_start"}
+    turn_on_brightness = min(fader_inputs["max_brightness"], max(target_info["target"], FADE_IN_TURN_ON_MIN_BRIGHTNESS))
+    decision = {"action": "turn_on", "brightness": turn_on_brightness, "reason": "scheduled_fade_in_start"}
     logger.info("{} fade-in start period={}, target={}, decision={}".format(entity_id, target_info["period"], target_info["target"], decision["action"]))
     apply_decision(entity_id, decision, fader_inputs)
 
